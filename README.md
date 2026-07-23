@@ -1,12 +1,10 @@
 # TalaSend — Stellar Testnet Payment dApp
 
-![TalaSend Banner](./public/icon.png)
-
 🌐 **Live Demo**: [https://talasend.vercel.app/](https://talasend.vercel.app/)
 
 **TalaSend** is a decentralized application (dApp) built to enable instant, secure XLM payments on the **Stellar Testnet** using the **Freighter Wallet**.
 
-TalaSend features a clean glassmorphism surface, real-time balance tracking, built-in validation, and direct Stellar Friendbot funding.
+TalaSend features a real-time balance tracking, built-in validation, and direct Stellar Friendbot funding.
 
 ---
 
