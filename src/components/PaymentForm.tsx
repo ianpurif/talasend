@@ -4,6 +4,7 @@ import { useState } from "react";
 import { isValidStellarAddress, buildPaymentTransaction, submitSignedTransaction } from "@/lib/stellar";
 import { signTransactionXdr } from "@/lib/freighter";
 import TransactionStatus from "./TransactionStatus";
+import { toast } from "sonner";
 
 interface PaymentFormProps {
   senderAddress: string;
@@ -81,12 +82,14 @@ export default function PaymentForm({
       setRecipient("");
       setAmount("");
       setFieldErrors({});
+      toast.success("Payment sent successfully!");
       onTransactionSuccess();
     } catch (error: unknown) {
       const message =
         error instanceof Error ? error.message : "Transaction failed";
       setTxError(message);
       setTxStatus("error");
+      toast.error(message);
     }
   };
 

@@ -3,6 +3,7 @@
 import { useState, useCallback } from "react";
 import { connectWallet, verifyTestnet } from "@/lib/freighter";
 import { fetchBalance } from "@/lib/stellar";
+import { toast } from "sonner";
 
 interface WalletState {
   address: string | null;
@@ -36,6 +37,7 @@ export function useWallet() {
         isConnected: true,
         error: null,
       });
+      toast.success("Wallet connected successfully!");
     } catch (error: unknown) {
       const message =
         error instanceof Error ? error.message : "Failed to connect wallet";
@@ -46,6 +48,7 @@ export function useWallet() {
         isConnected: false,
         error: message,
       });
+      toast.error(message);
     }
   }, []);
 
@@ -57,6 +60,7 @@ export function useWallet() {
       isConnected: false,
       error: null,
     });
+    toast.success("Wallet disconnected");
   }, []);
 
   const refreshBalance = useCallback(async () => {
@@ -66,10 +70,12 @@ export function useWallet() {
       const balance = await fetchBalance(state.address);
       setState((prev) => ({ ...prev, balance, error: null }));
     } catch {
+      const msg = "Failed to refresh balance";
       setState((prev) => ({
         ...prev,
-        error: "Failed to refresh balance",
+        error: msg,
       }));
+      toast.error(msg);
     }
   }, [state.address]);
 

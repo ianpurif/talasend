@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { fundWithFriendbot } from "@/lib/stellar";
+import { toast } from "sonner";
 
 interface FundbotButtonProps {
   address: string;
@@ -21,13 +22,14 @@ export default function FundbotButton({ address, onFunded }: FundbotButtonProps)
     try {
       await fundWithFriendbot(address);
       setStatus("success");
+      toast.success("Funded 10,000 Test XLM successfully!");
       onFunded();
       setTimeout(() => setStatus("idle"), 5000);
     } catch (error: unknown) {
       setStatus("error");
-      setErrorMessage(
-        error instanceof Error ? error.message : "Failed to fund account"
-      );
+      const msg = error instanceof Error ? error.message : "Failed to fund account";
+      setErrorMessage(msg);
+      toast.error(msg);
     } finally {
       setIsLoading(false);
     }

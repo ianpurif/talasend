@@ -34,12 +34,8 @@ TalaSend features a clean glassmorphism surface, real-time balance tracking, bui
 Since TalaSend is inside the `Payment_dApp` folder of the repository, use Git sparse checkout:
 
 ```bash
-git clone --filter=blob:none --no-checkout https://github.com/ianpurif/stellar.git
-cd stellar
-git sparse-checkout init --cone
-git sparse-checkout set Payment_dApp
-git checkout main
-cd Payment_dApp
+git clone https://github.com/ianpurif/talasend.git
+cd talasend
 ```
 
 ### 2. Install Dependencies

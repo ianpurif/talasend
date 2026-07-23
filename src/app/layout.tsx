@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Toaster } from "sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -40,6 +41,7 @@ export default function RootLayout({
     <html lang="en" className="antialiased">
       <body className="bg-[#f2f2f7] text-[#1c1c1e] min-h-screen selection:bg-[#007aff]/20 selection:text-[#007aff]">
         {children}
+        <Toaster position="top-center" richColors />
       </body>
     </html>
   );
