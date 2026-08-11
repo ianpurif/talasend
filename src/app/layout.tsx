@@ -4,9 +4,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://talasend.vercel.app"),
-  title: "TalaSend — Stellar Testnet Payment dApp",
+  title: {
+    default: "Tala Send — Stellar payments, made clear",
+    template: "%s — Tala Send",
+  },
   description:
-    "A refined, iOS-inspired decentralized application to send XLM payments on Stellar Testnet using Freighter wallet.",
+    "Send test XLM with a clear, wallet-signed payment flow built on Stellar.",
   icons: {
     icon: "/icon.png",
     apple: "/icon.png",
@@ -14,22 +17,19 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "TalaSend",
+    title: "Tala Send",
   },
   openGraph: {
-    title: "TalaSend — Stellar Payment dApp",
-    description: "Send XLM payments on Stellar Testnet with Freighter wallet",
+    title: "Tala Send — Stellar payments, made clear",
+    description: "Send test XLM through a simple, wallet-signed payment flow.",
     type: "website",
-    images: [{ url: "/icon.png" }],
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-  themeColor: "#f2f2f7",
+  themeColor: "#f7f7f3",
 };
 
 export default function RootLayout({
@@ -38,10 +38,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="antialiased">
-      <body className="bg-[#f2f2f7] text-[#1c1c1e] min-h-screen selection:bg-[#007aff]/20 selection:text-[#007aff]">
+    <html lang="en">
+      <body>
         {children}
-        <Toaster position="top-center" richColors />
+        <Toaster position="top-right" richColors closeButton />
       </body>
     </html>
   );
