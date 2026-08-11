@@ -1,32 +1,67 @@
 # Tala Send
 
-Tala Send is a focused interface for sending XLM on Stellar with Freighter. It
-keeps wallet connection, validation, signing, submission, and
-on-chain verification clear at every step.
+Tala Send is a web app for sending XLM through the Stellar network. It connects
+to the Freighter wallet, displays the wallet balance, validates payment details,
+and shows the transaction result after a transfer.
 
-Tala Send does not custody funds or request a wallet secret key.
+The app does not ask for or store the user's wallet secret key.
 
-## Product surfaces
+## GitHub repository
 
-- `/` — public product landing page
-- `/send` — wallet connection, balance, Friendbot funding, and XLM transfer flow
-- `/guide` — Freighter and Stellar setup guidance
+[https://github.com/ianpurif/talasend](https://github.com/ianpurif/talasend)
 
-## Local setup
+## Run locally
 
-Requirements: Node.js 18 or newer and the Freighter browser extension.
+### Requirements
 
-```bash
-npm install
-npm run dev
-```
+- Node.js 18 or newer
+- npm
+- [Freighter wallet](https://www.freighter.app/) browser extension
 
-Open [http://localhost:3000](http://localhost:3000). Unlock Freighter before
-connecting.
+### Setup
 
-## Production build
+1. Clone the repository.
 
-```bash
-npm run build
-npm run start
-```
+   ```bash
+   git clone https://github.com/ianpurif/talasend.git
+   cd talasend
+   ```
+
+2. Install the packages.
+
+   ```bash
+   npm install
+   ```
+
+3. Open Freighter and select Stellar Testnet.
+
+4. Start the development server.
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+6. Connect Freighter to Tala Send.
+
+## Screenshots
+
+### Wallet connected state and balance displayed
+
+The connected wallet address and current XLM balance appear in the payment
+workspace.
+
+![Wallet connected state and balance displayed](./public/Wallet-connected-state.png)
+
+### Successful Testnet transaction
+
+The completed XLM payment is visible on Stellar Expert.
+
+![Successful Testnet transaction](./public/Successful-testnet-transaction.png)
+
+### Transaction result shown to the user
+
+Tala Send confirms the transfer and adds it to the recent activity list.
+
+![Transaction result shown to the user](./public/transaction-result-shown-to-user.png)
