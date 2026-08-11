@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 interface TalaMarkProps {
   compact?: boolean;
   inverted?: boolean;
@@ -10,10 +12,16 @@ export default function TalaMark({
   return (
     <span className="brand-lockup" aria-label="Tala Send">
       <span
-        className={`brand-mark ${inverted ? "brand-mark-inverted" : ""}`}
+        className="brand-mark"
         aria-hidden="true"
       >
-        <span className="brand-star">✦</span>
+        <Image
+          className="brand-logo-image"
+          src="/icon.png"
+          alt=""
+          width={64}
+          height={64}
+        />
       </span>
       {!compact && (
         <span className={`brand-name ${inverted ? "text-white" : ""}`}>

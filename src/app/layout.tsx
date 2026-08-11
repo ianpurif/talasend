@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   },
   description:
     "Send test XLM with a clear, wallet-signed payment flow built on Stellar.",
+  icons: {
+    icon: "/icon.png",
+    apple: "/icon.png",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",

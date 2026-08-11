@@ -274,7 +274,7 @@ export default function Home() {
         <section className="closing-section">
           <div className="landing-container closing-inner">
             <div>
-              <span className="closing-star" aria-hidden="true">✦</span>
+              <span className="closing-star" aria-hidden="true"><TalaMark compact /></span>
               <h2>Make your first Stellar transfer.</h2>
             </div>
             <Link className="closing-cta" href="/send">
