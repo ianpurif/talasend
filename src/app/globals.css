@@ -110,16 +110,29 @@ a {
   width: 34px;
   height: 34px;
   flex: none;
-  overflow: hidden;
-  border-radius: 10px;
-  box-shadow: 0 0 0 1px rgba(23, 25, 20, 0.12);
+}
+
+.brand-mark-adaptive {
+  background: var(--sidebar);
+  -webkit-mask-image: url("/icon.png");
+  mask-image: url("/icon.png");
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.brand-mark-original {
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
 }
 
 .brand-logo-image {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .brand-name {

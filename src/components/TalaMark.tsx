@@ -12,16 +12,18 @@ export default function TalaMark({
   return (
     <span className="brand-lockup" aria-label="Tala Send">
       <span
-        className="brand-mark"
+        className={`brand-mark ${inverted ? "brand-mark-original" : "brand-mark-adaptive"}`}
         aria-hidden="true"
       >
-        <Image
-          className="brand-logo-image"
-          src="/icon.png"
-          alt=""
-          width={64}
-          height={64}
-        />
+        {inverted && (
+          <Image
+            className="brand-logo-image"
+            src="/icon.png"
+            alt=""
+            width={64}
+            height={64}
+          />
+        )}
       </span>
       {!compact && (
         <span className={`brand-name ${inverted ? "text-white" : ""}`}>
