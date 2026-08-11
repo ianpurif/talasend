@@ -18,6 +18,7 @@ export default function Home() {
 
   return (
     <div className="landing-page">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="landing-header">
         <div className="landing-container landing-nav">
           <Link href="/" aria-label="Tala Send home">
@@ -37,7 +38,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main>
+      <main id="main-content">
         <section className="landing-hero">
           <div className="landing-container hero-grid">
             <div className="hero-copy">

@@ -1,108 +1,33 @@
-# TalaSend — Stellar Testnet Payment dApp
+# Tala Send
 
-🌐 **Live Demo**: [https://talasend.vercel.app/](https://talasend.vercel.app/)
+Tala Send is a focused interface for sending test XLM on Stellar Testnet with
+Freighter. It keeps wallet connection, validation, signing, submission, and
+on-chain verification clear at every step.
 
-**TalaSend** is a decentralized application (dApp) built to enable instant, secure XLM payments on the **Stellar Testnet** using the **Freighter Wallet**.
+Test XLM has no monetary value. Tala Send does not custody funds or request a
+wallet secret key.
 
-TalaSend features a real-time balance tracking, built-in validation, and direct Stellar Friendbot funding.
+## Product surfaces
 
----
+- `/` — public product landing page
+- `/send` — wallet connection, balance, Friendbot funding, and XLM transfer flow
+- `/guide` — Freighter and Stellar Testnet setup guidance
 
-## 🚀 Features
+## Local setup
 
-- 📱 **Aesthetic**: Glassmorphism surfaces, SF system typography, spring tap interactions.
-- 🔒 **Freighter Wallet Integration**: One-tap wallet connection, address display, and disconnect workflow.
-- ⚡ **Stellar Testnet Verification**: Automatic network check ensuring active connection to Testnet.
-- 💰 **Live XLM Balance**: Real-time account balance tracking from Horizon Testnet.
-- 💸 **Payment Form with Validation**: Instant address validation, amount precision checks, and a Send Max shortcut.
-- 🚰 **One-Click Friendbot Funding**: Instantly request 10,000 test XLM directly within the dApp.
-- 🔗 **Stellar Expert Explorer Links**: Clickable transaction hashes linking directly to Stellar Expert Explorer.
-
----
-
-## 🛠️ Setup Instructions (Run Locally)
-
-### Prerequisites
-
-- **Node.js**: Version 18+ (Node.js 22 recommended)
-- **Freighter Wallet**: Extension installed in your browser ([Chrome](https://chrome.google.com/webstore/detail/freighter/bcacfldlkkdogcmkkibnjlakofdplcbk) | [Firefox](https://addons.mozilla.org/en-US/firefox/addon/freighter/))
-
-### 1. Clone the Repository
-
-Since TalaSend is inside the `Payment_dApp` folder of the repository, use Git sparse checkout:
-
-```bash
-git clone https://github.com/ianpurif/talasend.git
-cd talasend
-```
-
-### 2. Install Dependencies
+Requirements: Node.js 18 or newer and the Freighter browser extension.
 
 ```bash
 npm install
-```
-
-### 3. Start Local Development Server
-
-```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to test TalaSend locally.
+Open [http://localhost:3000](http://localhost:3000). In Freighter, select
+Stellar Testnet before connecting.
 
-### 4. Production Build
-
-To verify the production build:
+## Production build
 
 ```bash
 npm run build
 npm run start
 ```
-
----
-
-## 🖼️ Application Screenshots
-
-### 1. Wallet Connected State
-
-_Shows the connected Freighter account status with network badge and quick action options._
-
-![Wallet Connected State](./public/connected_state.png)
-
----
-
-### 2. Balance Displayed
-
-_Displays the connected wallet's live XLM balance fetched directly from Horizon Testnet._
-
-![Balance Displayed](./public/balance_display.png)
-
----
-
-### 3. Successful Testnet Transaction
-
-_Demonstrates a signed XLM payment transaction created and submitted through Freighter to Stellar Testnet._
-
-![Successful Testnet Transaction](./public/testnet_transaction.png)
-
----
-
-### 4. Transaction Result Shown to the User
-
-_Displays the final transaction success alert containing the clickable transaction hash link to Stellar Expert Explorer._
-
-![Transaction Result Shown to User](./public/transaction_result_to_the_user.png)
-
----
-
-## ⚙️ Freighter & Network Setup
-
-1. Open your **Freighter** extension.
-2. Click the network dropdown at the top and select **"Test Net"**.
-3. Connect your wallet in TalaSend and tap **"Get 10,000 Test XLM"** to fund your account via Stellar Friendbot.
-
----
-
-## 📄 License
-
-© 2026 TalaSend. All rights reserved. Built for Stellar Testnet.

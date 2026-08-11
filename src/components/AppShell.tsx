@@ -63,6 +63,9 @@ export default function AppShell({
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#app-content">
+        Skip to content
+      </a>
       <aside className="app-sidebar">
         <Link className="sidebar-brand" href="/" aria-label="Tala Send home">
           <TalaMark inverted />
@@ -94,10 +97,12 @@ export default function AppShell({
               <span className="status-dot" />
               <span>Stellar Testnet</span>
             </div>
-            <p>Transactions use test XLM and have no monetary value.</p>
           </div>
 
-          <nav className="sidebar-nav sidebar-nav-secondary" aria-label="Resources">
+          <nav
+            className="sidebar-nav sidebar-nav-secondary"
+            aria-label="Resources"
+          >
             <a
               className="nav-item"
               href="https://stellar.expert/explorer/testnet"
@@ -106,7 +111,9 @@ export default function AppShell({
             >
               <ExplorerIcon />
               <span>Network explorer</span>
-              <span className="external-arrow" aria-hidden="true">↗</span>
+              <span className="external-arrow" aria-hidden="true">
+                ↗
+              </span>
             </a>
             <a
               className="nav-item"
@@ -116,7 +123,9 @@ export default function AppShell({
             >
               <WalletIcon />
               <span>Freighter wallet</span>
-              <span className="external-arrow" aria-hidden="true">↗</span>
+              <span className="external-arrow" aria-hidden="true">
+                ↗
+              </span>
             </a>
           </nav>
         </div>
@@ -139,7 +148,9 @@ export default function AppShell({
           </div>
         </header>
 
-        <main className="app-main">{children}</main>
+        <main className="app-main" id="app-content">
+          {children}
+        </main>
       </div>
 
       <nav className="mobile-nav" aria-label="Mobile product navigation">

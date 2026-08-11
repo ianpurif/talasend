@@ -10,10 +10,6 @@ export const metadata: Metadata = {
   },
   description:
     "Send test XLM with a clear, wallet-signed payment flow built on Stellar.",
-  icons: {
-    icon: "/icon.png",
-    apple: "/icon.png",
-  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
@@ -23,6 +19,20 @@ export const metadata: Metadata = {
     title: "Tala Send — Stellar payments, made clear",
     description: "Send test XLM through a simple, wallet-signed payment flow.",
     type: "website",
+    images: [
+      {
+        url: "/og.png",
+        width: 1731,
+        height: 909,
+        alt: "Tala Send — A clearer way to send on Stellar",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tala Send — Stellar payments, made clear",
+    description: "Send test XLM through a simple, wallet-signed payment flow.",
+    images: ["/og.png"],
   },
 };
 
