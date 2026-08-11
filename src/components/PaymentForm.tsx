@@ -1,15 +1,25 @@
 "use client";
 
 import { useState } from "react";
-import { isValidStellarAddress, buildPaymentTransaction, submitSignedTransaction } from "@/lib/stellar";
-import { signTransactionXdr } from "@/lib/freighter";
-import TransactionStatus from "./TransactionStatus";
 import { toast } from "sonner";
+import { signTransactionXdr } from "@/lib/freighter";
+import {
+  buildPaymentTransaction,
+  isValidStellarAddress,
+  submitSignedTransaction,
+} from "@/lib/stellar";
+import TransactionStatus from "./TransactionStatus";
+
+export interface CompletedTransfer {
+  amount: string;
+  recipient: string;
+  hash: string;
+}
 
 interface PaymentFormProps {
   senderAddress: string;
   balance: string;
-  onTransactionSuccess: () => void;
+  onTransactionSuccess: (transfer: CompletedTransfer) => void | Promise<void>;
 }
 
 type TxStatus = "idle" | "signing" | "submitting" | "success" | "error";
@@ -24,32 +34,36 @@ export default function PaymentForm({
   const [txStatus, setTxStatus] = useState<TxStatus>("idle");
   const [txHash, setTxHash] = useState("");
   const [txError, setTxError] = useState("");
-  const [fieldErrors, setFieldErrors] = useState<{ recipient?: string; amount?: string }>({});
+  const [fieldErrors, setFieldErrors] = useState<{
+    recipient?: string;
+    amount?: string;
+  }>({});
 
-  const validateForm = (): boolean => {
+  const numericBalance = Number(balance);
+  const maxSendable = Math.max(0, numericBalance - 1);
+  const isProcessing = txStatus === "signing" || txStatus === "submitting";
+
+  const validateForm = () => {
     const errors: { recipient?: string; amount?: string } = {};
 
     if (!recipient.trim()) {
-      errors.recipient = "Recipient address is required";
+      errors.recipient = "Enter the recipient's Stellar address.";
     } else if (!isValidStellarAddress(recipient.trim())) {
-      errors.recipient = "Invalid Stellar address. Must be a 56-character public key starting with G.";
+      errors.recipient = "Use a valid public address beginning with G.";
     } else if (recipient.trim() === senderAddress) {
-      errors.recipient = "Cannot send to your own address";
+      errors.recipient = "Choose an account other than your connected wallet.";
     }
 
     if (!amount.trim()) {
-      errors.amount = "Amount is required";
+      errors.amount = "Enter an amount to send.";
     } else {
-      const numAmount = parseFloat(amount);
-      if (isNaN(numAmount) || numAmount <= 0) {
-        errors.amount = "Amount must be a positive number";
+      const numericAmount = Number(amount);
+      if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
+        errors.amount = "Enter an amount greater than zero.";
       } else if (amount.includes(".") && amount.split(".")[1].length > 7) {
-        errors.amount = "Maximum 7 decimal places allowed";
-      } else {
-        const available = parseFloat(balance) - 1;
-        if (numAmount > available) {
-          errors.amount = `Insufficient balance. Maximum sendable: ${Math.max(0, available).toFixed(4)} XLM (1 XLM reserved for base balance)`;
-        }
+        errors.amount = "XLM supports up to 7 decimal places.";
+      } else if (numericAmount > maxSendable) {
+        errors.amount = `You can send up to ${maxSendable.toFixed(4)} XLM after the account reserve.`;
       }
     }
 
@@ -57,10 +71,24 @@ export default function PaymentForm({
     return Object.keys(errors).length === 0;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handlePaste = async () => {
+    try {
+      const value = await navigator.clipboard.readText();
+      if (value) {
+        setRecipient(value.trim());
+        setFieldErrors((current) => ({ ...current, recipient: undefined }));
+      }
+    } catch {
+      toast.error("Clipboard access is unavailable. Paste the address manually.");
+    }
+  };
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
     if (!validateForm()) return;
 
+    const submittedRecipient = recipient.trim();
+    const submittedAmount = amount.trim();
     setTxStatus("signing");
     setTxHash("");
     setTxError("");
@@ -68,10 +96,9 @@ export default function PaymentForm({
     try {
       const xdr = await buildPaymentTransaction(
         senderAddress,
-        recipient.trim(),
-        amount.trim()
+        submittedRecipient,
+        submittedAmount
       );
-
       const signedXdr = await signTransactionXdr(xdr);
 
       setTxStatus("submitting");
@@ -82,11 +109,14 @@ export default function PaymentForm({
       setRecipient("");
       setAmount("");
       setFieldErrors({});
-      toast.success("Payment sent successfully!");
-      onTransactionSuccess();
+      toast.success("Transfer complete");
+      await onTransactionSuccess({
+        amount: submittedAmount,
+        recipient: submittedRecipient,
+        hash,
+      });
     } catch (error: unknown) {
-      const message =
-        error instanceof Error ? error.message : "Transaction failed";
+      const message = error instanceof Error ? error.message : "Transaction failed";
       setTxError(message);
       setTxStatus("error");
       toast.error(message);
@@ -99,118 +129,110 @@ export default function PaymentForm({
     setTxError("");
   };
 
-  const isProcessing = txStatus === "signing" || txStatus === "submitting";
-
   return (
-    <div className="ios-glass-card rounded-[28px] p-6 sm:p-7 shadow-lg shadow-black/[0.03]">
-      <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 rounded-[14px] bg-[#007aff]/10 border border-[#007aff]/20 flex items-center justify-center text-[#007aff] shrink-0">
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-          </svg>
-        </div>
+    <section className="transfer-panel">
+      <div className="transfer-panel-header">
         <div>
-          <h2 className="text-lg font-bold tracking-tight text-[#1c1c1e]">
-            Send XLM Payment
-          </h2>
-          <p className="text-xs text-[#3c3c43]/60">Transfer XLM on Stellar Testnet</p>
+          <p className="panel-kicker">New transfer</p>
+          <h2>Payment details</h2>
         </div>
+        <span className="secure-signing"><i /> Wallet approval required</span>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        {/* Recipient Input */}
-        <div>
-          <label htmlFor="recipient" className="block text-xs font-semibold text-[#1c1c1e] tracking-tight uppercase mb-1.5 ml-1">
-            Recipient Stellar Address
-          </label>
-          <div className="relative">
+      <form className="transfer-form" onSubmit={handleSubmit} noValidate>
+        <div className="form-field">
+          <div className="field-heading">
+            <label htmlFor="recipient">Recipient address</label>
+            <span>Stellar public key</span>
+          </div>
+          <div className={`address-field ${fieldErrors.recipient ? "field-invalid" : ""}`}>
             <input
               id="recipient"
               type="text"
               value={recipient}
-              onChange={(e) => {
-                setRecipient(e.target.value);
-                if (fieldErrors.recipient) setFieldErrors((prev) => ({ ...prev, recipient: undefined }));
+              onChange={(event) => {
+                setRecipient(event.target.value);
+                setFieldErrors((current) => ({ ...current, recipient: undefined }));
               }}
               placeholder="G..."
               disabled={isProcessing}
-              className={`ios-input w-full px-4 py-3.5 rounded-2xl text-[#1c1c1e] text-sm font-mono placeholder-[#3c3c43]/40 ${
-                fieldErrors.recipient
-                  ? "!border-[#ff3b30] !bg-[#ff3b30]/5 focus:!ring-[#ff3b30]/20"
-                  : ""
-              } disabled:opacity-50`}
+              autoComplete="off"
+              spellCheck={false}
+              aria-invalid={Boolean(fieldErrors.recipient)}
+              aria-describedby={fieldErrors.recipient ? "recipient-error" : "recipient-help"}
             />
+            <button type="button" onClick={handlePaste} disabled={isProcessing}>Paste</button>
           </div>
-          {fieldErrors.recipient && (
-            <p className="mt-1.5 text-xs font-medium text-[#ff3b30] ml-1">{fieldErrors.recipient}</p>
+          {fieldErrors.recipient ? (
+            <p className="field-error" id="recipient-error">{fieldErrors.recipient}</p>
+          ) : (
+            <p className="field-help" id="recipient-help">The address is checked before the transfer is built.</p>
           )}
         </div>
 
-        {/* Amount Input */}
-        <div>
-          <div className="flex justify-between items-center mb-1.5 ml-1">
-            <label htmlFor="amount" className="block text-xs font-semibold text-[#1c1c1e] tracking-tight uppercase">
-              Amount (XLM)
-            </label>
+        <div className="form-field">
+          <div className="field-heading">
+            <label htmlFor="amount">Amount</label>
             <button
               type="button"
               onClick={() => {
-                const maxSendable = Math.max(0, parseFloat(balance) - 1).toFixed(4);
-                setAmount(maxSendable);
-                if (fieldErrors.amount) setFieldErrors((prev) => ({ ...prev, amount: undefined }));
+                setAmount(maxSendable.toFixed(4));
+                setFieldErrors((current) => ({ ...current, amount: undefined }));
               }}
-              className="ios-press text-xs font-semibold text-[#007aff] hover:opacity-80"
+              disabled={isProcessing || maxSendable <= 0}
             >
-              Send Max
+              Use max
             </button>
           </div>
-          <div className="relative">
+          <div className={`amount-field ${fieldErrors.amount ? "field-invalid" : ""}`}>
             <input
               id="amount"
               type="text"
               inputMode="decimal"
               value={amount}
-              onChange={(e) => {
-                const val = e.target.value;
-                if (val === "" || /^\d*\.?\d*$/.test(val)) {
-                  setAmount(val);
-                  if (fieldErrors.amount) setFieldErrors((prev) => ({ ...prev, amount: undefined }));
+              onChange={(event) => {
+                const value = event.target.value;
+                if (value === "" || /^\d*\.?\d*$/.test(value)) {
+                  setAmount(value);
+                  setFieldErrors((current) => ({ ...current, amount: undefined }));
                 }
               }}
               placeholder="0.00"
               disabled={isProcessing}
-              className={`ios-input w-full px-4 py-3.5 rounded-2xl text-[#1c1c1e] text-base font-semibold placeholder-[#3c3c43]/40 ${
-                fieldErrors.amount
-                  ? "!border-[#ff3b30] !bg-[#ff3b30]/5 focus:!ring-[#ff3b30]/20"
-                  : ""
-              } disabled:opacity-50`}
+              aria-invalid={Boolean(fieldErrors.amount)}
+              aria-describedby={fieldErrors.amount ? "amount-error" : "amount-help"}
             />
-            <div className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-[#3c3c43]/50 pointer-events-none">
-              XLM
-            </div>
+            <span>XLM</span>
           </div>
-          {fieldErrors.amount && (
-            <p className="mt-1.5 text-xs font-medium text-[#ff3b30] ml-1">{fieldErrors.amount}</p>
+          {fieldErrors.amount ? (
+            <p className="field-error" id="amount-error">{fieldErrors.amount}</p>
+          ) : (
+            <p className="field-help" id="amount-help">
+              Available to send: {maxSendable.toLocaleString(undefined, { maximumFractionDigits: 4 })} XLM
+            </p>
           )}
         </div>
 
-        {/* Submit CTA Button */}
+        <div className="transfer-review">
+          <div><span>Network</span><strong>Stellar Testnet</strong></div>
+          <div><span>Asset</span><strong>Native XLM</strong></div>
+          <div><span>Account reserve</span><strong>1 XLM retained</strong></div>
+        </div>
+
         <button
+          className="product-button product-button-primary transfer-submit"
           type="submit"
           disabled={isProcessing}
-          className="ios-press w-full py-4 px-6 rounded-2xl bg-[#007aff] hover:bg-[#006ee6] active:bg-[#005bb5] text-white font-semibold text-base shadow-md shadow-[#007aff]/25 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
         >
           {isProcessing ? (
             <>
-              <div className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-              <span>{txStatus === "signing" ? "Waiting for Freighter..." : "Broadcasting..."}</span>
+              <span className="button-spinner" aria-hidden="true" />
+              {txStatus === "signing" ? "Review in Freighter" : "Submitting transfer"}
             </>
           ) : (
             <>
-              <span>Send Payment</span>
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
+              Continue to wallet
+              <span aria-hidden="true">→</span>
             </>
           )}
         </button>
@@ -222,6 +244,6 @@ export default function PaymentForm({
         error={txError}
         onDismiss={dismissStatus}
       />
-    </div>
+    </section>
   );
 }

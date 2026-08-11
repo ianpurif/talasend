@@ -1,13 +1,32 @@
 "use client";
 
+import { useState } from "react";
 import AppShell from "@/components/AppShell";
 import FundbotButton from "@/components/FundbotButton";
-import PaymentForm from "@/components/PaymentForm";
+import PaymentForm, { type CompletedTransfer } from "@/components/PaymentForm";
 import WalletConnect from "@/components/WalletConnect";
 import { useWallet } from "@/hooks/useWallet";
+import { getStellarExpertUrl } from "@/lib/stellar";
+
+interface SessionTransfer extends CompletedTransfer {
+  completedAt: Date;
+}
+
+function shortAddress(address: string) {
+  return `${address.slice(0, 5)}…${address.slice(-5)}`;
+}
 
 export default function SendPage() {
   const wallet = useWallet();
+  const [transfers, setTransfers] = useState<SessionTransfer[]>([]);
+
+  const handleTransactionSuccess = async (transfer: CompletedTransfer) => {
+    setTransfers((current) => [
+      { ...transfer, completedAt: new Date() },
+      ...current,
+    ]);
+    await wallet.refreshBalance();
+  };
 
   return (
     <AppShell>
@@ -39,56 +58,80 @@ export default function SendPage() {
             onClearError={wallet.clearError}
           />
 
-          {wallet.isConnected && wallet.address && wallet.balance && (
-            <div className="connected-content">
-              <PaymentForm
-                senderAddress={wallet.address}
-                balance={wallet.balance}
-                onTransactionSuccess={wallet.refreshBalance}
-              />
-            </div>
+          {wallet.isConnected && wallet.address && wallet.balance !== null ? (
+            <PaymentForm
+              senderAddress={wallet.address}
+              balance={wallet.balance}
+              onTransactionSuccess={handleTransactionSuccess}
+            />
+          ) : (
+            <section className="transfer-locked" aria-label="Transfer form unavailable">
+              <div className="locked-form-preview" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+              <div>
+                <p className="panel-kicker">Payment details</p>
+                <h2>Your transfer form will appear here</h2>
+                <p>Connect a Testnet wallet to enter a recipient and amount.</p>
+              </div>
+            </section>
           )}
         </div>
 
         <aside className="product-secondary" id="activity">
           {wallet.isConnected && wallet.address ? (
-            <FundbotButton
-              address={wallet.address}
-              onFunded={wallet.refreshBalance}
-            />
+            <FundbotButton address={wallet.address} onFunded={wallet.refreshBalance} />
           ) : (
             <div className="support-panel">
               <p className="support-panel-label">Before you begin</p>
               <ol className="setup-list">
-                <li>
-                  <span>1</span>
-                  <p><strong>Open Freighter</strong> and choose Stellar Testnet.</p>
-                </li>
-                <li>
-                  <span>2</span>
-                  <p><strong>Connect your wallet</strong> to view your test balance.</p>
-                </li>
-                <li>
-                  <span>3</span>
-                  <p><strong>Fund or send</strong> test XLM with wallet approval.</p>
-                </li>
+                <li><span>1</span><p><strong>Open Freighter</strong> and choose Stellar Testnet.</p></li>
+                <li><span>2</span><p><strong>Connect your wallet</strong> to view your test balance.</p></li>
+                <li><span>3</span><p><strong>Fund or send</strong> test XLM with wallet approval.</p></li>
               </ol>
             </div>
           )}
 
-          <div className="activity-panel">
+          <section className="activity-panel">
             <div className="activity-panel-header">
               <div>
                 <p className="support-panel-label">Recent activity</p>
-                <p className="activity-subtitle">This session</p>
+                <p className="activity-subtitle">Completed this session</p>
               </div>
+              {transfers.length > 0 && <span className="activity-count">{transfers.length}</span>}
             </div>
-            <div className="empty-activity">
-              <span aria-hidden="true">↗</span>
-              <p>No transfers yet</p>
-              <small>Your completed transfers will appear here.</small>
-            </div>
-          </div>
+
+            {transfers.length === 0 ? (
+              <div className="empty-activity">
+                <span aria-hidden="true">↗</span>
+                <p>No transfers yet</p>
+                <small>Completed transfers will appear here.</small>
+              </div>
+            ) : (
+              <ul className="activity-list">
+                {transfers.map((transfer) => (
+                  <li key={transfer.hash}>
+                    <span className="activity-icon" aria-hidden="true">↗</span>
+                    <div>
+                      <strong>{Number(transfer.amount).toLocaleString()} XLM</strong>
+                      <p>To {shortAddress(transfer.recipient)}</p>
+                      <time>{transfer.completedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</time>
+                    </div>
+                    <a
+                      href={getStellarExpertUrl(transfer.hash)}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="View transaction on Stellar Expert"
+                    >
+                      View ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         </aside>
       </div>
     </AppShell>

@@ -4,6 +4,9 @@ import TalaMark from "./TalaMark";
 
 interface AppShellProps {
   children: ReactNode;
+  active?: "send" | "guide";
+  section?: string;
+  title?: string;
 }
 
 function SendIcon() {
@@ -14,19 +17,10 @@ function SendIcon() {
   );
 }
 
-function ActivityIcon() {
+function GuideIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5 7.75h11.5M13.5 4.75l3 3-3 3M19 16.25H7.5M10.5 13.25l-3 3 3 3" />
-    </svg>
-  );
-}
-
-function HelpIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="8.25" />
-      <path d="M9.75 9.5a2.35 2.35 0 0 1 4.54.83c0 1.9-2.29 2.04-2.29 3.67M12 17.25h.01" />
+      <path d="M5.25 5.5A2.25 2.25 0 0 1 7.5 3.25H12v16.5H7.5a2.25 2.25 0 0 0-2.25 1V5.5ZM18.75 5.5a2.25 2.25 0 0 0-2.25-2.25H12v16.5h4.5a2.25 2.25 0 0 1 2.25 1V5.5Z" />
     </svg>
   );
 }
@@ -40,35 +34,58 @@ function ExplorerIcon() {
   );
 }
 
-const mobileItems = [
-  { label: "Send", href: "/send", icon: <SendIcon /> },
-  { label: "Activity", href: "/send#activity", icon: <ActivityIcon /> },
-  {
-    label: "Explorer",
-    href: "https://stellar.expert/explorer/testnet",
-    icon: <ExplorerIcon />,
-    external: true,
-  },
-];
+function WalletIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-9Z" />
+      <path d="M15 10h5v4h-5a2 2 0 1 1 0-4Z" />
+    </svg>
+  );
+}
 
-export default function AppShell({ children }: AppShellProps) {
+export default function AppShell({
+  children,
+  active = "send",
+  section = "Payments",
+  title = "Send money",
+}: AppShellProps) {
+  const mobileItems = [
+    { label: "Send", href: "/send", icon: <SendIcon />, key: "send" },
+    { label: "Guide", href: "/guide", icon: <GuideIcon />, key: "guide" },
+    {
+      label: "Explorer",
+      href: "https://stellar.expert/explorer/testnet",
+      icon: <ExplorerIcon />,
+      key: "explorer",
+      external: true,
+    },
+  ];
+
   return (
     <div className="app-shell">
       <aside className="app-sidebar">
-        <div className="sidebar-brand">
+        <Link className="sidebar-brand" href="/" aria-label="Tala Send home">
           <TalaMark inverted />
-        </div>
+        </Link>
 
         <nav className="sidebar-nav" aria-label="Product navigation">
           <p className="nav-section-label">Workspace</p>
-          <Link className="nav-item nav-item-active" href="/send" aria-current="page">
+          <Link
+            className={`nav-item ${active === "send" ? "nav-item-active" : ""}`}
+            href="/send"
+            aria-current={active === "send" ? "page" : undefined}
+          >
             <SendIcon />
             <span>Send money</span>
           </Link>
-          <a className="nav-item" href="#activity">
-            <ActivityIcon />
-            <span>Activity</span>
-          </a>
+          <Link
+            className={`nav-item ${active === "guide" ? "nav-item-active" : ""}`}
+            href="/guide"
+            aria-current={active === "guide" ? "page" : undefined}
+          >
+            <GuideIcon />
+            <span>Getting started</span>
+          </Link>
         </nav>
 
         <div className="sidebar-meta">
@@ -97,8 +114,8 @@ export default function AppShell({ children }: AppShellProps) {
               target="_blank"
               rel="noreferrer"
             >
-              <HelpIcon />
-              <span>Wallet help</span>
+              <WalletIcon />
+              <span>Freighter wallet</span>
               <span className="external-arrow" aria-hidden="true">↗</span>
             </a>
           </nav>
@@ -107,14 +124,14 @@ export default function AppShell({ children }: AppShellProps) {
 
       <div className="app-stage">
         <header className="app-topbar">
-          <div className="mobile-brand">
+          <Link className="mobile-brand" href="/" aria-label="Tala Send home">
             <TalaMark compact />
             <span>Tala Send</span>
-          </div>
+          </Link>
           <div className="topbar-context">
-            <span className="topbar-kicker">Payments</span>
+            <span className="topbar-kicker">{section}</span>
             <span className="topbar-divider" />
-            <span className="topbar-title">Send money</span>
+            <span className="topbar-title">{title}</span>
           </div>
           <div className="topbar-network" title="Stellar Testnet">
             <span className="status-dot" />
@@ -126,13 +143,14 @@ export default function AppShell({ children }: AppShellProps) {
       </div>
 
       <nav className="mobile-nav" aria-label="Mobile product navigation">
-        {mobileItems.map((item, index) => (
+        {mobileItems.map((item) => (
           <a
             key={item.label}
-            className={`mobile-nav-item ${index === 0 ? "mobile-nav-item-active" : ""}`}
+            className={`mobile-nav-item ${active === item.key ? "mobile-nav-item-active" : ""}`}
             href={item.href}
             target={item.external ? "_blank" : undefined}
             rel={item.external ? "noreferrer" : undefined}
+            aria-current={active === item.key ? "page" : undefined}
           >
             {item.icon}
             <span>{item.label}</span>
