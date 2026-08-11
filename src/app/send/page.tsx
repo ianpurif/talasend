@@ -35,7 +35,7 @@ export default function SendPage() {
           <p className="eyebrow">Stellar payments</p>
           <h1>Send money</h1>
           <p className="page-description">
-            Move test XLM to any Stellar account. You will review every transfer
+            Move XLM to any Stellar account. You will review every transfer
             in Freighter before it is submitted.
           </p>
         </div>
@@ -74,7 +74,7 @@ export default function SendPage() {
               <div>
                 <p className="panel-kicker">Payment details</p>
                 <h2>Your transfer form will appear here</h2>
-                <p>Connect a Testnet wallet to enter a recipient and amount.</p>
+                <p>Connect your wallet to enter a recipient and amount.</p>
               </div>
             </section>
           )}
@@ -87,9 +87,9 @@ export default function SendPage() {
             <div className="support-panel">
               <p className="support-panel-label">Before you begin</p>
               <ol className="setup-list">
-                <li><span>1</span><p><strong>Open Freighter</strong> and choose Stellar Testnet.</p></li>
+                <li><span>1</span><p><strong>Open Freighter</strong> and unlock your wallet.</p></li>
                 <li><span>2</span><p><strong>Connect your wallet</strong> to view your test balance.</p></li>
-                <li><span>3</span><p><strong>Fund or send</strong> test XLM with wallet approval.</p></li>
+                <li><span>3</span><p><strong>Fund or send</strong> XLM with wallet approval.</p></li>
               </ol>
             </div>
           )}

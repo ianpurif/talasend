@@ -28,7 +28,7 @@ export default function Home() {
           <nav className="landing-links" aria-label="Main navigation">
             <a href="#how-it-works">How it works</a>
             <a href="#built-on-stellar">Why Stellar</a>
-            <a href="#about-testnet">About Testnet</a>
+            <a href="#product-principles">Product principles</a>
           </nav>
 
           <Link className="header-cta" href="/send">
@@ -44,7 +44,7 @@ export default function Home() {
             <div className="hero-copy">
               <div className="hero-kicker">
                 <span className="hero-kicker-dot" />
-                Built on Stellar Testnet
+                Built on Stellar
               </div>
               <h1>A clearer way to send on Stellar.</h1>
               <p className="hero-lede">
@@ -54,7 +54,7 @@ export default function Home() {
 
               <div className="hero-actions">
                 <Link className="primary-cta" href="/send">
-                  Send test XLM
+                  Send XLM
                   <ArrowIcon />
                 </Link>
                 <a
@@ -83,7 +83,7 @@ export default function Home() {
                 </div>
                 <div className="preview-network">
                   <span />
-                  Testnet
+                  Stellar
                 </div>
               </div>
 
@@ -116,7 +116,7 @@ export default function Home() {
               <dl className="preview-summary">
                 <div>
                   <dt>Network</dt>
-                  <dd>Stellar Testnet</dd>
+                  <dd>Stellar</dd>
                 </div>
                 <div>
                   <dt>Network fee</dt>
@@ -174,7 +174,7 @@ export default function Home() {
                   <h3>Connect Freighter</h3>
                   <p>
                     Approve a read-only connection to your public address and
-                    confirm that your wallet is on Testnet.
+                    confirm that your wallet is ready.
                   </p>
                 </div>
                 <span className="step-mark" aria-hidden="true">↗</span>
@@ -184,7 +184,7 @@ export default function Home() {
                 <div>
                   <h3>Set the transfer</h3>
                   <p>
-                    Add a valid Stellar public address and the amount of test XLM
+                    Add a valid Stellar public address and the amount of XLM
                     you want to send.
                   </p>
                 </div>
@@ -241,7 +241,7 @@ export default function Home() {
               </div>
               <dl className="ledger-details">
                 <div><dt>Amount</dt><dd>250.00 XLM</dd></div>
-                <div><dt>Network</dt><dd>Testnet</dd></div>
+                <div><dt>Network</dt><dd>Stellar</dd></div>
                 <div><dt>Operation</dt><dd>Payment</dd></div>
                 <div><dt>Signed by</dt><dd>Sender wallet</dd></div>
               </dl>
@@ -253,18 +253,17 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="testnet-section" id="about-testnet">
-          <div className="landing-container testnet-grid">
-            <p className="section-kicker">Built for learning</p>
+        <section className="network-section" id="product-principles">
+          <div className="landing-container network-grid">
+            <p className="section-kicker">Designed for clarity</p>
             <div>
-              <h2>Practice the real flow, without risking real funds.</h2>
+              <h2>The important details stay in view.</h2>
               <p>
-                Tala Send currently operates only on Stellar Testnet. Test XLM
-                has no monetary value, which makes the product a safe place to
-                learn wallet connection, transaction signing, and on-chain verification.
+                Tala Send keeps the recipient, amount, wallet approval, and
+                transaction record visible from start to finish.
               </p>
             </div>
-            <Link className="primary-cta testnet-cta" href="/send">
+            <Link className="primary-cta network-cta" href="/send">
               Try Tala Send
               <ArrowIcon />
             </Link>
@@ -289,7 +288,7 @@ export default function Home() {
         <div className="landing-container footer-grid">
           <div>
             <TalaMark />
-            <p>A focused interface for sending test XLM on Stellar.</p>
+            <p>A focused interface for sending XLM on Stellar.</p>
           </div>
           <div className="footer-links">
             <a href="https://www.freighter.app/" target="_blank" rel="noreferrer">Freighter ↗</a>
@@ -297,7 +296,7 @@ export default function Home() {
             <a href="https://stellar.expert/explorer/testnet" target="_blank" rel="noreferrer">Explorer ↗</a>
           </div>
           <p className="footer-legal">
-            © {currentYear} Tala Send<br />Stellar Testnet only
+            © {currentYear} Tala Send<br />Built on Stellar
           </p>
         </div>
       </footer>

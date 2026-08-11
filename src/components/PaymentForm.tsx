@@ -214,7 +214,7 @@ export default function PaymentForm({
         </div>
 
         <div className="transfer-review">
-          <div><span>Network</span><strong>Stellar Testnet</strong></div>
+          <div><span>Network</span><strong>Stellar</strong></div>
           <div><span>Asset</span><strong>Native XLM</strong></div>
           <div><span>Account reserve</span><strong>1 XLM retained</strong></div>
         </div>

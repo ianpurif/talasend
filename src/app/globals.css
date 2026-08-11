@@ -1137,7 +1137,7 @@ a {
 
 .section-intro h2,
 .stellar-copy h2,
-.testnet-grid h2,
+.network-grid h2,
 .closing-inner h2 {
   margin: 0;
   font-size: clamp(35px, 4vw, 52px);
@@ -1148,7 +1148,7 @@ a {
 
 .section-intro > p:last-child,
 .stellar-copy > p,
-.testnet-grid > div > p {
+.network-grid > div > p {
   margin: 23px 0 0;
   color: var(--ink-subtle);
   font-size: 14px;
@@ -1345,28 +1345,28 @@ a {
   font-size: 9px;
 }
 
-.testnet-section {
+.network-section {
   padding: 105px 0;
   border-block: 1px solid var(--line);
   background: #fff;
 }
 
-.testnet-grid {
+.network-grid {
   display: grid;
   grid-template-columns: 0.42fr 1fr auto;
   gap: 50px;
   align-items: start;
 }
 
-.testnet-grid h2 {
+.network-grid h2 {
   max-width: 620px;
 }
 
-.testnet-grid > div > p {
+.network-grid > div > p {
   max-width: 600px;
 }
 
-.testnet-cta {
+.network-cta {
   align-self: end;
   white-space: nowrap;
 }
@@ -1487,11 +1487,11 @@ a {
     padding: 55px 46px;
   }
 
-  .testnet-grid {
+  .network-grid {
     grid-template-columns: 0.32fr 1fr;
   }
 
-  .testnet-cta {
+  .network-cta {
     grid-column: 2;
     justify-self: start;
   }
@@ -1579,16 +1579,16 @@ a {
     border-radius: 0;
   }
 
-  .testnet-section {
+  .network-section {
     padding: 80px 0;
   }
 
-  .testnet-grid {
+  .network-grid {
     grid-template-columns: 1fr;
     gap: 24px;
   }
 
-  .testnet-cta {
+  .network-cta {
     grid-column: 1;
     margin-top: 10px;
   }
@@ -2538,7 +2538,7 @@ a {
 }
 
 .guide-steps-panel,
-.testnet-note,
+.network-note,
 .troubleshooting-panel,
 .explorer-link-panel {
   border: 1px solid var(--line);
@@ -2556,7 +2556,7 @@ a {
 }
 
 .guide-section-head h2,
-.testnet-note h2 {
+.network-note h2 {
   margin: 0;
   font-size: 19px;
   font-weight: 640;
@@ -2659,7 +2659,7 @@ a {
   gap: 20px;
 }
 
-.testnet-note {
+.network-note {
   position: relative;
   overflow: hidden;
   padding: 24px;
@@ -2668,7 +2668,7 @@ a {
   color: #fff;
 }
 
-.testnet-note::after {
+.network-note::after {
   position: absolute;
   width: 160px;
   height: 160px;
@@ -2692,7 +2692,7 @@ a {
   font-size: 18px;
 }
 
-.testnet-note > p:last-child {
+.network-note > p:last-child {
   position: relative;
   z-index: 1;
   margin: 13px 0 0;

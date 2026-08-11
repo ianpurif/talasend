@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: "%s — Tala Send",
   },
   description:
-    "Send test XLM with a clear, wallet-signed payment flow built on Stellar.",
+    "Send XLM with a clear, wallet-signed payment flow built on Stellar.",
   icons: {
     icon: "/icon.png",
     apple: "/icon.png",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Tala Send — Stellar payments, made clear",
-    description: "Send test XLM through a simple, wallet-signed payment flow.",
+    description: "Send XLM through a simple, wallet-signed payment flow.",
     type: "website",
     images: [
       {
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Tala Send — Stellar payments, made clear",
-    description: "Send test XLM through a simple, wallet-signed payment flow.",
+    description: "Send XLM through a simple, wallet-signed payment flow.",
     images: ["/og.png"],
   },
 };

@@ -23,7 +23,7 @@ export default function FundbotButton({ address, onFunded }: FundbotButtonProps)
       await fundWithFriendbot(address);
       await onFunded();
       setStatus("success");
-      toast.success("Test XLM added");
+      toast.success("XLM added");
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : "Unable to fund this account";
       setErrorMessage(message);
@@ -38,9 +38,9 @@ export default function FundbotButton({ address, onFunded }: FundbotButtonProps)
     <section className="funding-panel">
       <div className="funding-mark" aria-hidden="true">+</div>
       <div className="funding-copy">
-        <p className="panel-kicker">Test funds</p>
+        <p className="panel-kicker">Wallet funding</p>
         <h3>Need XLM to try a transfer?</h3>
-        <p>Friendbot can add 10,000 test XLM to this account.</p>
+        <p>Friendbot can add XLM to this account.</p>
       </div>
       <button
         type="button"
@@ -51,13 +51,13 @@ export default function FundbotButton({ address, onFunded }: FundbotButtonProps)
         {isLoading ? (
           <><span className="button-spinner button-spinner-dark" aria-hidden="true" /> Requesting</>
         ) : (
-          "Get test XLM"
+          "Get XLM"
         )}
       </button>
 
       {status === "success" && (
         <p className="funding-message funding-message-success" role="status">
-          <span aria-hidden="true">✓</span> Balance refreshed with test funds.
+          <span aria-hidden="true">✓</span> Your balance has been refreshed.
         </p>
       )}
       {status === "error" && (

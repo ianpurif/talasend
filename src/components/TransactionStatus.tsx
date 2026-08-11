@@ -27,7 +27,7 @@ export default function TransactionStatus({
           <p>
             {isSigning
               ? "Review the destination and amount in Freighter, then approve the transaction."
-              : "Your signed transaction is being submitted to Stellar Testnet."}
+              : "Your signed transaction is being submitted to Stellar."}
           </p>
         </div>
       </div>
@@ -40,7 +40,7 @@ export default function TransactionStatus({
         <span className="status-symbol" aria-hidden="true">✓</span>
         <div className="transaction-status-copy">
           <strong>Transfer complete</strong>
-          <p>The transaction is now recorded on Stellar Testnet.</p>
+          <p>The transaction is now recorded on Stellar.</p>
           <a
             href={getStellarExpertUrl(txHash)}
             target="_blank"

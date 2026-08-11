@@ -20,7 +20,7 @@ export default function NotFound() {
           <Link className="secondary-cta" href="/send">Open the app</Link>
         </div>
       </div>
-      <p className="not-found-network"><i /> Stellar Testnet</p>
+      <p className="not-found-network"><i /> Stellar network</p>
     </main>
   );
 }

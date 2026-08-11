@@ -43,7 +43,7 @@ export async function verifyTestnet(): Promise<boolean> {
 
   if (networkResult.network !== "TESTNET") {
     throw new Error(
-      `Freighter is connected to ${networkResult.network || "an unknown network"}. Please switch to Stellar Testnet in Freighter settings.`
+      "Freighter is connected to an unsupported network. Select the network supported by Tala Send in Freighter, then try again."
     );
   }
 

@@ -95,7 +95,7 @@ export default function AppShell({
           <div className="network-card">
             <div className="network-card-heading">
               <span className="status-dot" />
-              <span>Stellar Testnet</span>
+              <span>Stellar network</span>
             </div>
           </div>
 
@@ -142,9 +142,9 @@ export default function AppShell({
             <span className="topbar-divider" />
             <span className="topbar-title">{title}</span>
           </div>
-          <div className="topbar-network" title="Stellar Testnet">
+          <div className="topbar-network" title="Stellar network">
             <span className="status-dot" />
-            <span>Testnet</span>
+            <span>Stellar</span>
           </div>
         </header>
 

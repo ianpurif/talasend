@@ -97,7 +97,7 @@ export default function WalletConnect({
                 <i /> Connected
               </span>
             </div>
-            <p className="balance-note">Testnet balance supplied by Stellar Horizon.</p>
+            <p className="balance-note">Balance supplied by Stellar Horizon.</p>
           </div>
 
           <div className="wallet-identity">
@@ -112,7 +112,7 @@ export default function WalletConnect({
               <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
             </button>
             <div className="wallet-identity-footer">
-              <span><i /> Stellar Testnet</span>
+              <span><i /> Stellar network</span>
               <button type="button" onClick={onDisconnect}>Disconnect</button>
             </div>
           </div>

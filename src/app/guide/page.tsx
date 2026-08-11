@@ -4,7 +4,7 @@ import AppShell from "@/components/AppShell";
 
 export const metadata: Metadata = {
   title: "Getting started",
-  description: "Set up Freighter and make your first Tala Send Testnet transfer.",
+  description: "Set up Freighter and make your first Tala Send transfer.",
 };
 
 export default function GuidePage() {
@@ -15,8 +15,8 @@ export default function GuidePage() {
           <p className="eyebrow">Getting started</p>
           <h1>Set up your first transfer</h1>
           <p className="page-description">
-            Everything you need to connect Freighter, get test XLM, and verify
-            a payment on Stellar Testnet.
+            Everything you need to connect Freighter, get XLM, and verify a
+            payment on Stellar.
           </p>
         </div>
         <Link className="product-button product-button-primary guide-heading-action" href="/send">
@@ -48,13 +48,13 @@ export default function GuidePage() {
             <li>
               <span className="guide-step-number">02</span>
               <div>
-                <h3>Switch to Stellar Testnet</h3>
+                <h3>Confirm your wallet network</h3>
                 <p>
-                  Open Freighter&apos;s network selector and choose Testnet before
-                  connecting. Tala Send will stop the connection if the network is wrong.
+                  Open Freighter&apos;s network selector and choose the network
+                  supported by Tala Send before connecting.
                 </p>
                 <div className="network-example">
-                  <span><i /> Testnet</span>
+                  <span><i /> Stellar</span>
                   <small>Selected network</small>
                 </div>
               </div>
@@ -62,9 +62,9 @@ export default function GuidePage() {
             <li>
               <span className="guide-step-number">03</span>
               <div>
-                <h3>Add test funds and send</h3>
+                <h3>Add funds and send</h3>
                 <p>
-                  Use Friendbot inside Tala Send if your account needs test XLM,
+                  Use Friendbot inside Tala Send if your account needs XLM,
                   then enter a recipient and review the transaction in Freighter.
                 </p>
                 <Link href="/send">Go to Send money <span aria-hidden="true">→</span></Link>
@@ -74,13 +74,13 @@ export default function GuidePage() {
         </section>
 
         <aside className="guide-sidebar">
-          <section className="testnet-note">
+          <section className="network-note">
             <span className="guide-star" aria-hidden="true">✦</span>
-            <p className="panel-kicker panel-kicker-light">About Testnet</p>
-            <h2>Safe to explore. Not real money.</h2>
+            <p className="panel-kicker panel-kicker-light">Built on Stellar</p>
+            <h2>A public record for every transfer.</h2>
             <p>
-              Test XLM has no monetary value. Testnet is a separate network for
-              learning and development, and its data may be reset.
+              Stellar provides a clear transaction record that can be checked
+              independently after a payment is submitted.
             </p>
           </section>
 
@@ -91,7 +91,7 @@ export default function GuidePage() {
             </div>
             <ul>
               <li><span>1</span>Confirm the Freighter extension is unlocked.</li>
-              <li><span>2</span>Check that Testnet is selected in Freighter.</li>
+              <li><span>2</span>Check that the correct network is selected.</li>
               <li><span>3</span>Approve Tala Send&apos;s connection request.</li>
               <li><span>4</span>Refresh the page after changing networks.</li>
             </ul>
@@ -105,7 +105,7 @@ export default function GuidePage() {
           >
             <div>
               <p className="panel-kicker">Network explorer</p>
-              <strong>Verify a Testnet transaction</strong>
+              <strong>Verify a Stellar transaction</strong>
             </div>
             <span aria-hidden="true">↗</span>
           </a>
