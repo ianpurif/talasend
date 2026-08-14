@@ -195,7 +195,3 @@ export async function fundWithFriendbot(publicKey: string): Promise<boolean> {
   }
   return true;
 }
-
-export function getStellarExpertUrl(txHash: string): string {
-  return `https://stellar.expert/explorer/testnet/tx/${txHash}`;
-}

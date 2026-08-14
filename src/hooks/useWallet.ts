@@ -1,8 +1,6 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { connectWallet, verifyTestnet } from "@/lib/freighter";
-import { fetchWalletSnapshot } from "@/lib/stellar";
 import { toast } from "sonner";
 
 interface WalletState {
@@ -30,6 +28,8 @@ export function useWallet() {
     setState((prev) => ({ ...prev, isConnecting: true, error: null }));
 
     try {
+      const [{ connectWallet, verifyTestnet }, { fetchWalletSnapshot }] =
+        await Promise.all([import("@/lib/freighter"), import("@/lib/stellar")]);
       const address = await connectWallet();
       await verifyTestnet();
       const snapshot = await fetchWalletSnapshot(address);
@@ -75,6 +75,7 @@ export function useWallet() {
     if (!state.address) return;
 
     try {
+      const { fetchWalletSnapshot } = await import("@/lib/stellar");
       const snapshot = await fetchWalletSnapshot(state.address);
       setState((prev) => ({ ...prev, ...snapshot, error: null }));
     } catch {

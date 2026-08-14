@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { fundWithFriendbot } from "@/lib/stellar";
 
 interface FundbotButtonProps {
   address: string;
@@ -20,6 +19,7 @@ export default function FundbotButton({ address, onFunded }: FundbotButtonProps)
     setErrorMessage("");
 
     try {
+      const { fundWithFriendbot } = await import("@/lib/stellar");
       await fundWithFriendbot(address);
       await onFunded();
       setStatus("success");

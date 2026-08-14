@@ -1,12 +1,24 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import AppShell from "@/components/AppShell";
 import FundbotButton from "@/components/FundbotButton";
-import PaymentForm, { type CompletedTransfer } from "@/components/PaymentForm";
+import type { CompletedTransfer } from "@/components/PaymentForm";
 import WalletConnect from "@/components/WalletConnect";
 import { useWallet } from "@/hooks/useWallet";
-import { getStellarExpertUrl } from "@/lib/stellar";
+import { getStellarExpertUrl } from "@/lib/links";
+
+const PaymentForm = dynamic(() => import("@/components/PaymentForm"), {
+  loading: () => (
+    <div className="loading-card loading-form-card" aria-label="Loading transfer form" role="status">
+      <span className="skeleton skeleton-line-short" />
+      <span className="skeleton skeleton-field" />
+      <span className="skeleton skeleton-field skeleton-field-large" />
+      <span className="skeleton skeleton-button" />
+    </div>
+  ),
+});
 
 interface SessionTransfer extends CompletedTransfer {
   completedAt: string;

@@ -1,6 +1,6 @@
 "use client";
 
-import { getStellarExpertUrl } from "@/lib/stellar";
+import { getStellarExpertUrl } from "@/lib/links";
 
 interface TransactionStatusProps {
   status: "idle" | "signing" | "submitting" | "success" | "error";
