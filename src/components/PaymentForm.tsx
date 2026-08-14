@@ -18,7 +18,8 @@ export interface CompletedTransfer {
 
 interface PaymentFormProps {
   senderAddress: string;
-  balance: string;
+  spendableBalance: string;
+  minimumBalance: string;
   onTransactionSuccess: (transfer: CompletedTransfer) => void | Promise<void>;
 }
 
@@ -26,7 +27,8 @@ type TxStatus = "idle" | "signing" | "submitting" | "success" | "error";
 
 export default function PaymentForm({
   senderAddress,
-  balance,
+  spendableBalance,
+  minimumBalance,
   onTransactionSuccess,
 }: PaymentFormProps) {
   const [recipient, setRecipient] = useState("");
@@ -39,8 +41,7 @@ export default function PaymentForm({
     amount?: string;
   }>({});
 
-  const numericBalance = Number(balance);
-  const maxSendable = Math.max(0, numericBalance - 1);
+  const maxSendable = Math.max(0, Number(spendableBalance));
   const isProcessing = txStatus === "signing" || txStatus === "submitting";
 
   const validateForm = () => {
@@ -216,7 +217,7 @@ export default function PaymentForm({
         <div className="transfer-review">
           <div><span>Network</span><strong>Stellar</strong></div>
           <div><span>Asset</span><strong>Native XLM</strong></div>
-          <div><span>Account reserve</span><strong>1 XLM retained</strong></div>
+          <div><span>Minimum balance</span><strong>{minimumBalance} XLM retained</strong></div>
         </div>
 
         <button

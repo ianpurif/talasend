@@ -6,6 +6,8 @@ import TalaMark from "./TalaMark";
 interface WalletConnectProps {
   address: string | null;
   balance: string | null;
+  spendableBalance: string | null;
+  minimumBalance: string | null;
   isConnecting: boolean;
   isConnected: boolean;
   error: string | null;
@@ -21,6 +23,8 @@ function truncateAddress(address: string) {
 export default function WalletConnect({
   address,
   balance,
+  spendableBalance,
+  minimumBalance,
   isConnecting,
   isConnected,
   error,
@@ -43,6 +47,17 @@ export default function WalletConnect({
         maximumFractionDigits: 4,
       })
     : "0.00";
+  const formattedSpendable = spendableBalance
+    ? Number(spendableBalance).toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 4,
+      })
+    : "0.00";
+  const formattedMinimum = minimumBalance
+    ? Number(minimumBalance).toLocaleString(undefined, {
+        maximumFractionDigits: 4,
+      })
+    : "0";
 
   return (
     <section className={`wallet-panel ${isConnected ? "wallet-panel-connected" : ""}`}>
@@ -87,9 +102,9 @@ export default function WalletConnect({
           <div className="balance-main">
             <div className="balance-heading">
               <div>
-                <p className="panel-kicker panel-kicker-light">Available balance</p>
+                <p className="panel-kicker panel-kicker-light">Available to send</p>
                 <div className="balance-value">
-                  <strong>{formattedBalance}</strong>
+                  <strong>{formattedSpendable}</strong>
                   <span>XLM</span>
                 </div>
               </div>
@@ -97,7 +112,9 @@ export default function WalletConnect({
                 <i /> Connected
               </span>
             </div>
-            <p className="balance-note">Balance supplied by Stellar Horizon.</p>
+            <p className="balance-note">
+              Total {formattedBalance} XLM · {formattedMinimum} XLM minimum balance
+            </p>
           </div>
 
           <div className="wallet-identity">

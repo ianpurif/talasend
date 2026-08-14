@@ -2,12 +2,14 @@
 
 import { useState, useCallback } from "react";
 import { connectWallet, verifyTestnet } from "@/lib/freighter";
-import { fetchBalance } from "@/lib/stellar";
+import { fetchWalletSnapshot } from "@/lib/stellar";
 import { toast } from "sonner";
 
 interface WalletState {
   address: string | null;
   balance: string | null;
+  spendableBalance: string | null;
+  minimumBalance: string | null;
   isConnecting: boolean;
   isConnected: boolean;
   error: string | null;
@@ -17,6 +19,8 @@ export function useWallet() {
   const [state, setState] = useState<WalletState>({
     address: null,
     balance: null,
+    spendableBalance: null,
+    minimumBalance: null,
     isConnecting: false,
     isConnected: false,
     error: null,
@@ -28,11 +32,11 @@ export function useWallet() {
     try {
       const address = await connectWallet();
       await verifyTestnet();
-      const balance = await fetchBalance(address);
+      const snapshot = await fetchWalletSnapshot(address);
 
       setState({
         address,
-        balance,
+        ...snapshot,
         isConnecting: false,
         isConnected: true,
         error: null,
@@ -44,6 +48,8 @@ export function useWallet() {
       setState({
         address: null,
         balance: null,
+        spendableBalance: null,
+        minimumBalance: null,
         isConnecting: false,
         isConnected: false,
         error: message,
@@ -56,6 +62,8 @@ export function useWallet() {
     setState({
       address: null,
       balance: null,
+      spendableBalance: null,
+      minimumBalance: null,
       isConnecting: false,
       isConnected: false,
       error: null,
@@ -67,8 +75,8 @@ export function useWallet() {
     if (!state.address) return;
 
     try {
-      const balance = await fetchBalance(state.address);
-      setState((prev) => ({ ...prev, balance, error: null }));
+      const snapshot = await fetchWalletSnapshot(state.address);
+      setState((prev) => ({ ...prev, ...snapshot, error: null }));
     } catch {
       const msg = "Failed to refresh balance";
       setState((prev) => ({

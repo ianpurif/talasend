@@ -50,6 +50,8 @@ export default function SendPage() {
           <WalletConnect
             address={wallet.address}
             balance={wallet.balance}
+            spendableBalance={wallet.spendableBalance}
+            minimumBalance={wallet.minimumBalance}
             isConnecting={wallet.isConnecting}
             isConnected={wallet.isConnected}
             error={wallet.error}
@@ -58,10 +60,14 @@ export default function SendPage() {
             onClearError={wallet.clearError}
           />
 
-          {wallet.isConnected && wallet.address && wallet.balance !== null ? (
+          {wallet.isConnected &&
+          wallet.address &&
+          wallet.spendableBalance !== null &&
+          wallet.minimumBalance !== null ? (
             <PaymentForm
               senderAddress={wallet.address}
-              balance={wallet.balance}
+              spendableBalance={wallet.spendableBalance}
+              minimumBalance={wallet.minimumBalance}
               onTransactionSuccess={handleTransactionSuccess}
             />
           ) : (
