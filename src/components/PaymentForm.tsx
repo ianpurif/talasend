@@ -24,6 +24,7 @@ interface PaymentFormProps {
 }
 
 type TxStatus = "idle" | "signing" | "submitting" | "success" | "error";
+type FormStep = "details" | "review";
 
 export default function PaymentForm({
   senderAddress,
@@ -36,6 +37,7 @@ export default function PaymentForm({
   const [txStatus, setTxStatus] = useState<TxStatus>("idle");
   const [txHash, setTxHash] = useState("");
   const [txError, setTxError] = useState("");
+  const [formStep, setFormStep] = useState<FormStep>("details");
   const [fieldErrors, setFieldErrors] = useState<{
     recipient?: string;
     amount?: string;
@@ -84,10 +86,17 @@ export default function PaymentForm({
     }
   };
 
-  const handleSubmit = async (event: React.FormEvent) => {
+  const handleDetailsSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     if (!validateForm()) return;
 
+    setTxStatus("idle");
+    setTxHash("");
+    setTxError("");
+    setFormStep("review");
+  };
+
+  const handleConfirm = async () => {
     const submittedRecipient = recipient.trim();
     const submittedAmount = amount.trim();
     setTxStatus("signing");
@@ -110,6 +119,7 @@ export default function PaymentForm({
       setRecipient("");
       setAmount("");
       setFieldErrors({});
+      setFormStep("details");
       toast.success("Transfer complete");
       await onTransactionSuccess({
         amount: submittedAmount,
@@ -135,12 +145,13 @@ export default function PaymentForm({
       <div className="transfer-panel-header">
         <div>
           <p className="panel-kicker">New transfer</p>
-          <h2>Payment details</h2>
+          <h2>{formStep === "details" ? "Payment details" : "Review transfer"}</h2>
         </div>
         <span className="secure-signing"><i /> Wallet approval required</span>
       </div>
 
-      <form className="transfer-form" onSubmit={handleSubmit} noValidate>
+      {formStep === "details" ? (
+      <form className="transfer-form" onSubmit={handleDetailsSubmit} noValidate>
         <div className="form-field">
           <div className="field-heading">
             <label htmlFor="recipient">Recipient address</label>
@@ -238,6 +249,56 @@ export default function PaymentForm({
           )}
         </button>
       </form>
+      ) : (
+        <div className="transfer-confirmation">
+          <div className="confirmation-amount">
+            <span>You are sending</span>
+            <strong>{amount} <small>XLM</small></strong>
+          </div>
+          <dl className="confirmation-details">
+            <div>
+              <dt>Recipient</dt>
+              <dd title={recipient}>{recipient}</dd>
+            </div>
+            <div>
+              <dt>Network</dt>
+              <dd>Stellar</dd>
+            </div>
+            <div>
+              <dt>Remaining available</dt>
+              <dd>{Math.max(0, maxSendable - Number(amount)).toFixed(4)} XLM</dd>
+            </div>
+          </dl>
+          <p className="confirmation-note">
+            Check the recipient carefully. Stellar transfers cannot be reversed.
+          </p>
+          <div className="confirmation-actions">
+            <button
+              className="product-button product-button-secondary"
+              type="button"
+              onClick={() => setFormStep("details")}
+              disabled={isProcessing}
+            >
+              Back
+            </button>
+            <button
+              className="product-button product-button-primary"
+              type="button"
+              onClick={handleConfirm}
+              disabled={isProcessing}
+            >
+              {isProcessing ? (
+                <>
+                  <span className="button-spinner" aria-hidden="true" />
+                  {txStatus === "signing" ? "Open Freighter" : "Submitting"}
+                </>
+              ) : (
+                "Confirm in Freighter"
+              )}
+            </button>
+          </div>
+        </div>
+      )}
 
       <TransactionStatus
         status={txStatus}

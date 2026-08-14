@@ -2225,6 +2225,83 @@ a {
   min-height: 50px;
 }
 
+.transfer-confirmation {
+  display: grid;
+  gap: 24px;
+  padding: 27px;
+}
+
+.confirmation-amount {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 23px;
+  border-bottom: 1px solid var(--line);
+}
+
+.confirmation-amount > span,
+.confirmation-details dt {
+  color: var(--ink-muted);
+  font-size: 8px;
+}
+
+.confirmation-amount strong {
+  color: var(--ink);
+  font-size: 36px;
+  font-weight: 540;
+  letter-spacing: -0.045em;
+}
+
+.confirmation-amount small {
+  color: var(--brand-dark);
+  font-size: 11px;
+  font-weight: 760;
+  letter-spacing: 0;
+}
+
+.confirmation-details {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.confirmation-details > div {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 18px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.confirmation-details dd {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 9px;
+  font-weight: 620;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.confirmation-note {
+  margin: 0;
+  color: var(--ink-subtle);
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.confirmation-actions {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 10px;
+}
+
+.confirmation-actions .product-button {
+  min-height: 50px;
+}
+
 .transaction-status {
   display: grid;
   grid-template-columns: 25px 1fr auto;
