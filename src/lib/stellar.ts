@@ -11,6 +11,20 @@ export interface WalletSnapshot {
   minimumBalance: string;
 }
 
+interface HorizonErrorShape {
+  response?: {
+    status?: number;
+    data?: {
+      extras?: {
+        result_codes?: {
+          transaction?: string;
+          operations?: string[];
+        };
+      };
+    };
+  };
+}
+
 export function getServer(): StellarSdk.Horizon.Server {
   return new StellarSdk.Horizon.Server(HORIZON_URL);
 }
@@ -32,6 +46,36 @@ function fromStroops(value: bigint): string {
     .padStart(7, "0")
     .replace(/0+$/, "");
   return fraction ? `${whole}.${fraction}` : whole.toString();
+}
+
+function getHorizonStatus(error: unknown): number | undefined {
+  return (error as HorizonErrorShape)?.response?.status;
+}
+
+function getTransactionFailureMessage(error: unknown): string {
+  const resultCodes = (error as HorizonErrorShape)?.response?.data?.extras?.result_codes;
+  const operationCodes = resultCodes?.operations ?? [];
+
+  if (operationCodes.includes("op_no_destination")) {
+    return "The recipient account is not active on Stellar. Ask them to fund it first.";
+  }
+  if (operationCodes.includes("op_underfunded")) {
+    return "Your available balance changed. Refresh the balance and enter a lower amount.";
+  }
+  if (operationCodes.includes("op_malformed")) {
+    return "The transfer details are invalid. Check the recipient and amount.";
+  }
+  if (resultCodes?.transaction === "tx_bad_seq") {
+    return "Your account changed while this transfer was open. Refresh and try again.";
+  }
+  if (resultCodes?.transaction === "tx_insufficient_balance") {
+    return "This transfer would leave the account below its required balance.";
+  }
+  if (resultCodes?.transaction === "tx_too_late") {
+    return "The transfer approval expired. Please submit it again.";
+  }
+
+  return "Stellar could not complete the transfer. Check your connection and try again.";
 }
 
 export async function fetchWalletSnapshot(publicKey: string): Promise<WalletSnapshot> {
@@ -81,8 +125,32 @@ export async function buildPaymentTransaction(
   amount: string
 ): Promise<string> {
   const server = getServer();
-  const sourceAccount = await server.loadAccount(senderPublicKey);
-  const fee = await server.fetchBaseFee();
+  const [sourceResult, destinationResult, feeResult] = await Promise.allSettled([
+    server.loadAccount(senderPublicKey),
+    server.accounts().accountId(destination).call(),
+    server.fetchBaseFee(),
+  ]);
+
+  if (destinationResult.status === "rejected") {
+    if (getHorizonStatus(destinationResult.reason) === 404) {
+      throw new Error(
+        "The recipient account is not active on Stellar. Ask them to fund it first."
+      );
+    }
+    throw new Error("The recipient could not be verified. Check your connection and try again.");
+  }
+  if (sourceResult.status === "rejected") {
+    if (getHorizonStatus(sourceResult.reason) === 404) {
+      throw new Error("Your connected account is not active on Stellar yet.");
+    }
+    throw new Error("Your account could not be loaded. Check your connection and try again.");
+  }
+  if (feeResult.status === "rejected") {
+    throw new Error("The current network fee could not be loaded. Try again shortly.");
+  }
+
+  const sourceAccount = sourceResult.value;
+  const fee = feeResult.value;
 
   const transaction = new StellarSdk.TransactionBuilder(sourceAccount, {
     fee: fee.toString(),
@@ -105,12 +173,16 @@ export async function submitSignedTransaction(
   signedXdr: string
 ): Promise<string> {
   const server = getServer();
-  const transaction = StellarSdk.TransactionBuilder.fromXDR(
-    signedXdr,
-    NETWORK_PASSPHRASE
-  );
-  const result = await server.submitTransaction(transaction);
-  return (result as StellarSdk.Horizon.HorizonApi.SubmitTransactionResponse).hash;
+  try {
+    const transaction = StellarSdk.TransactionBuilder.fromXDR(
+      signedXdr,
+      NETWORK_PASSPHRASE
+    );
+    const result = await server.submitTransaction(transaction);
+    return (result as StellarSdk.Horizon.HorizonApi.SubmitTransactionResponse).hash;
+  } catch (error: unknown) {
+    throw new Error(getTransactionFailureMessage(error));
+  }
 }
 
 export async function fundWithFriendbot(publicKey: string): Promise<boolean> {
