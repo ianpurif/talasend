@@ -2453,6 +2453,26 @@ a {
   font-weight: 760;
 }
 
+.activity-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.activity-header-actions button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  font-size: 8px;
+  font-weight: 650;
+}
+
+.activity-header-actions button:hover {
+  color: var(--ink);
+}
+
 .activity-list {
   margin: 0;
   padding: 0;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AppShell from "@/components/AppShell";
 import FundbotButton from "@/components/FundbotButton";
 import PaymentForm, { type CompletedTransfer } from "@/components/PaymentForm";
@@ -9,8 +9,11 @@ import { useWallet } from "@/hooks/useWallet";
 import { getStellarExpertUrl } from "@/lib/stellar";
 
 interface SessionTransfer extends CompletedTransfer {
-  completedAt: Date;
+  completedAt: string;
 }
+
+const ACTIVITY_STORAGE_KEY = "tala-send:recent-activity";
+const MAX_ACTIVITY_ITEMS = 10;
 
 function shortAddress(address: string) {
   return `${address.slice(0, 5)}…${address.slice(-5)}`;
@@ -20,12 +23,47 @@ export default function SendPage() {
   const wallet = useWallet();
   const [transfers, setTransfers] = useState<SessionTransfer[]>([]);
 
+  useEffect(() => {
+    try {
+      const storedTransfers = JSON.parse(
+        window.sessionStorage.getItem(ACTIVITY_STORAGE_KEY) ?? "[]"
+      );
+      if (Array.isArray(storedTransfers)) {
+        setTransfers(
+          storedTransfers
+            .filter(
+              (transfer): transfer is SessionTransfer =>
+                typeof transfer?.amount === "string" &&
+                typeof transfer?.recipient === "string" &&
+                typeof transfer?.hash === "string" &&
+                typeof transfer?.completedAt === "string"
+            )
+            .slice(0, MAX_ACTIVITY_ITEMS)
+        );
+      }
+    } catch {
+      window.sessionStorage.removeItem(ACTIVITY_STORAGE_KEY);
+    }
+  }, []);
+
   const handleTransactionSuccess = async (transfer: CompletedTransfer) => {
-    setTransfers((current) => [
-      { ...transfer, completedAt: new Date() },
-      ...current,
-    ]);
+    setTransfers((current) => {
+      const updatedTransfers = [
+        { ...transfer, completedAt: new Date().toISOString() },
+        ...current,
+      ].slice(0, MAX_ACTIVITY_ITEMS);
+      window.sessionStorage.setItem(
+        ACTIVITY_STORAGE_KEY,
+        JSON.stringify(updatedTransfers)
+      );
+      return updatedTransfers;
+    });
     await wallet.refreshBalance();
+  };
+
+  const clearActivity = () => {
+    window.sessionStorage.removeItem(ACTIVITY_STORAGE_KEY);
+    setTransfers([]);
   };
 
   return (
@@ -94,7 +132,7 @@ export default function SendPage() {
               <p className="support-panel-label">Before you begin</p>
               <ol className="setup-list">
                 <li><span>1</span><p><strong>Open Freighter</strong> and unlock your wallet.</p></li>
-                <li><span>2</span><p><strong>Connect your wallet</strong> to view your test balance.</p></li>
+                <li><span>2</span><p><strong>Connect your wallet</strong> to view your available balance.</p></li>
                 <li><span>3</span><p><strong>Fund or send</strong> XLM with wallet approval.</p></li>
               </ol>
             </div>
@@ -106,7 +144,12 @@ export default function SendPage() {
                 <p className="support-panel-label">Recent activity</p>
                 <p className="activity-subtitle">Completed this session</p>
               </div>
-              {transfers.length > 0 && <span className="activity-count">{transfers.length}</span>}
+              {transfers.length > 0 && (
+                <div className="activity-header-actions">
+                  <span className="activity-count">{transfers.length}</span>
+                  <button type="button" onClick={clearActivity}>Clear</button>
+                </div>
+              )}
             </div>
 
             {transfers.length === 0 ? (
@@ -123,7 +166,7 @@ export default function SendPage() {
                     <div>
                       <strong>{Number(transfer.amount).toLocaleString()} XLM</strong>
                       <p>To {shortAddress(transfer.recipient)}</p>
-                      <time>{transfer.completedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</time>
+                      <time>{new Date(transfer.completedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</time>
                     </div>
                     <a
                       href={getStellarExpertUrl(transfer.hash)}
