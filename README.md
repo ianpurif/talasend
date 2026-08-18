@@ -1,10 +1,8 @@
-# Tala Send
+# TalaSend
 
-Tala Send is a web app for sending XLM through the Stellar network. It connects
+TalaSend is a web app for sending XLM through the Stellar network. It connects
 to the Freighter wallet, displays the wallet balance, validates payment details,
 and shows the transaction result after a transfer.
-
-The app does not ask for or store the user's wallet secret key.
 
 ## GitHub repository
 
